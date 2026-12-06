@@ -263,7 +263,7 @@
 
         <!-- TTS Voice Toggle & Instant Female Voice Switcher -->
         <div class="flex items-center gap-1">
-          <button id="btnToggleVoice" type="button" class="px-2.5 py-1.5 rounded-l-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold flex items-center gap-1 transition" title="語音朗讀開關">
+          <button id="btnToggleVoice" type="button" style="display:none" class="px-2.5 py-1.5 rounded-l-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold flex items-center gap-1 transition" title="語音朗讀開關">
             <span id="voiceIcon">🔊</span>
             <span class="hidden md:inline" id="voiceLabel">語音陪伴：開</span>
           </button>
@@ -274,7 +274,7 @@
         </div>
 
         <!-- Sound Effect Mute Toggle -->
-        <button id="btnToggleSound" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition" title="音效開關">
+        <button id="btnToggleSound" type="button" style="display:none" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition" title="音效開關">
           <span id="soundIcon">🔔</span>
         </button>
 
@@ -298,7 +298,7 @@
       <button type="button" data-tab="timer" class="nav-tab flex-1 min-w-[115px] py-2 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition bg-white/80 text-slate-600 hover:bg-pink-50">
         <span>🌈</span> <span>視覺專注計時</span>
       </button>
-      <button type="button" data-tab="calm" class="nav-tab flex-1 min-w-[115px] py-2 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition bg-white/80 text-slate-600 hover:bg-pink-50">
+      <button type="button" data-tab="calm" style="display:none" class="nav-tab flex-1 min-w-[115px] py-2 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition bg-white/80 text-slate-600 hover:bg-pink-50">
         <span>🫧</span> <span>深呼吸安定角</span>
       </button>
       <button type="button" data-tab="rewards" class="nav-tab flex-1 min-w-[115px] py-2 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition bg-white/80 text-slate-600 hover:bg-pink-50">
@@ -365,7 +365,7 @@
           <span>分心小雲朵暫存盒</span>
           <span id="cloudBadgeCount" class="px-2 py-0.5 text-xs rounded-full bg-white text-indigo-700 font-black">2</span>
         </button>
-        <button id="btnQuickCalm" type="button" class="px-4 py-2 rounded-2xl bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+        <button id="btnQuickCalm" type="button" style="display:none" class="px-4 py-2 rounded-2xl bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 font-bold text-xs flex items-center justify-center gap-1.5 transition">
           <span>🧘‍♀️</span>
           <span>覺得坐不住 / 卡關了嗎？點我充電</span>
         </button>
@@ -385,7 +385,7 @@
             </span>
           </div>
           <p class="text-xs text-slate-600 font-medium">
-            <strong>☀️ 12:00 前</strong>：完成<strong>「1 件每日必做清單 ＋ 1 件倒數計時任務」</strong>即可解鎖！<strong>🌙 12:00 後</strong>：完成<strong>「1 件每日必做清單 ＋ 2 件倒數計時任務」</strong>解鎖獎勵動畫！
+            <strong>☀️ 12:00 前</strong>：完成<strong>「1 件每日必做清單（完成 2 步以上即可） ＋ 1 件倒數計時任務」</strong>即可解鎖早上動畫！<strong>🌙 12:00 後</strong>：完成<strong>「1 件每日必做清單（完成 2 步以上即可） ＋ 2 件倒數計時任務」</strong>解鎖晚上動畫！早晚分開算，早上領了不會被中午洗掉！
           </p>
         </div>
 
@@ -395,7 +395,7 @@
             <span id="condDailyIcon">⬜</span>
             <div>
               <div>條件 1：每日必做事情</div>
-              <div id="condDailyStatusText" class="text-[11px] text-slate-500">完成寫功課/收書包/早晨任一清單</div>
+              <div id="condDailyStatusText" class="text-[11px] text-slate-500">任一清單完成 2 步以上（或今天有的都完成）即可</div>
             </div>
           </div>
 
@@ -736,7 +736,7 @@
           </div>
 
                     <!-- Ambient White Noise Shield (Web Audio API synthesized) -->
-          <div class="bg-white/90 rounded-2xl p-4 border border-sky-100 space-y-3">
+          <div class="bg-white/90 rounded-2xl p-4 border border-sky-100 space-y-3" style="display:none">
             <div class="flex items-center justify-between">
               <h3 class="text-sm font-black text-slate-800 flex items-center gap-1.5">
                 <span>🎧</span> <span>防分心聲音防護罩 (白噪音)</span>
@@ -1237,6 +1237,12 @@
       breakCardIndex: 0,
       completedFixedTaskIds: [],
       grandRewardClaimedToday: false,
+      // 2026-12-06 revamp：早晚獎勵分開存（不要只用 grandRewardClaimedToday）
+      grandRewardClaimedAM: false,
+      grandRewardClaimedPM: false,
+      rewardSlotDate: '',
+      rewardToastShownAM: false,
+      rewardToastShownPM: false,
       activeFixedTaskId: 'dc-1',
       fixedTaskSavedNotes: {},
       danceIndex: 0,
@@ -1293,21 +1299,39 @@
     }
 
     function resetDailyProgressForNewPeriod(newPeriodKey) {
+      // 2026-12-06 revamp：早晚獎勵分開存。同一天 AM→PM 只重置任務進度，保留早上已領取的獎勵；
+      // 換了日期才把早晚兩個獎勵都清掉。
+      const newDateOnly = newPeriodKey ? newPeriodKey.slice(0, 10) : '';
+      const isNewDate = !appState.rewardSlotDate || appState.rewardSlotDate !== newDateOnly;
+      const keepAMClaimed = !isNewDate && appState.grandRewardClaimedAM === true;
       if (appState.routines && typeof appState.routines === 'object') {
         Object.keys(appState.routines).forEach(key => {
           const routine = appState.routines[key];
           if (routine && Array.isArray(routine.steps)) {
             routine.steps.forEach(s => {
               s.done = false;
+              s.notToday = false;
             });
           }
         });
       }
       appState.completedFixedTaskIds = [];
       appState.fixedTaskSavedNotes = {};
-      appState.grandRewardClaimedToday = false;
       appState.todayDone = 0;
       appState.activeStepIndex = 0;
+      if (isNewDate) {
+        appState.grandRewardClaimedAM = false;
+        appState.grandRewardClaimedPM = false;
+        appState.rewardToastShownAM = false;
+        appState.rewardToastShownPM = false;
+      } else {
+        // 同一天換時段：早上已領的保留，下午的重新開始
+        appState.grandRewardClaimedAM = keepAMClaimed;
+        appState.grandRewardClaimedPM = false;
+        appState.rewardToastShownPM = false;
+      }
+      appState.grandRewardClaimedToday = (appState.grandRewardClaimedAM === true || appState.grandRewardClaimedPM === true);
+      appState.rewardSlotDate = newDateOnly;
       appState.lastPeriodKey = newPeriodKey;
       saveState();
     }
@@ -1361,6 +1385,25 @@
         }
         if (!appState.fixedTaskSavedNotes || typeof appState.fixedTaskSavedNotes !== 'object') {
           appState.fixedTaskSavedNotes = {};
+        }
+        // 2026-12-06 revamp：舊存檔補齊新欄位；語音固定開啟（頂部開關已隱藏，改由家長面板控制）
+        appState.voiceEnabled = true;
+        if (appState.activeTab === 'calm') appState.activeTab = 'mission';
+        if (typeof appState.grandRewardClaimedAM !== 'boolean') {
+          const _slotNow = getTaiwanDateParts().hour < 12 ? 'AM' : 'PM';
+          appState.grandRewardClaimedAM = _slotNow === 'AM' && appState.grandRewardClaimedToday === true;
+          appState.grandRewardClaimedPM = _slotNow === 'PM' && appState.grandRewardClaimedToday === true;
+        }
+        if (typeof appState.rewardSlotDate !== 'string' || !appState.rewardSlotDate) {
+          appState.rewardSlotDate = getTaiwanDateParts().dateStr;
+        }
+        if (typeof appState.rewardToastShownAM !== 'boolean') appState.rewardToastShownAM = false;
+        if (typeof appState.rewardToastShownPM !== 'boolean') appState.rewardToastShownPM = false;
+        if (appState.routines && typeof appState.routines === 'object') {
+          Object.keys(appState.routines).forEach(_k => {
+            const _r = appState.routines[_k];
+            if (_r && Array.isArray(_r.steps)) _r.steps.forEach(_s => { if (typeof _s.notToday !== 'boolean') _s.notToday = false; });
+          });
         }
       }
     } catch (e) {
@@ -1853,14 +1896,37 @@
     // =====================================================
     // GRAND REWARD ANIMATION CONDITION CHECK (MUST-DO + >=2 FIXED COUNTDOWNS)
     // =====================================================
+    // 2026-12-06 revamp helpers：部分完成即可通過 + 早晚獎勵分開
+    function isStepApplicable(s) { return !!s && s.notToday !== true; }
+    function routineProgress(r) {
+      if (!r || !Array.isArray(r.steps)) return { applicable: 0, done: 0 };
+      const applicable = r.steps.filter(isStepApplicable);
+      return { applicable: applicable.length, done: applicable.filter(s => s.done).length };
+    }
+    // 任一份必做清單：完成至少 2 步，或「今天有的」全部完成，就算達成
+    function routinePasses(r) {
+      const p = routineProgress(r);
+      return p.applicable > 0 && (p.done >= 2 || p.done === p.applicable);
+    }
+    function getRewardSlotKey() { return getTaiwanDateParts().hour < 12 ? 'AM' : 'PM'; }
+    function isSlotClaimed(slot) {
+      return slot === 'AM' ? appState.grandRewardClaimedAM === true : appState.grandRewardClaimedPM === true;
+    }
+    function setSlotClaimed(slot, value) {
+      if (slot === 'AM') appState.grandRewardClaimedAM = value; else appState.grandRewardClaimedPM = value;
+      appState.grandRewardClaimedToday = (appState.grandRewardClaimedAM === true || appState.grandRewardClaimedPM === true);
+    }
+
     function getGrandRewardStatus() {
-      // Condition 1: Any daily must-do routine (homework, schoolbag, morning) has all steps done
+      // 條件 1（新版）：任一份每日必做清單（寫功課/收書包/早晨）完成 2 步以上，或今天有的都完成
       const mustDoKeys = ['homework', 'schoolbag', 'morning'];
       let completedMustDoName = null;
+      let completedMustDoProgress = null;
       mustDoKeys.forEach(k => {
         const r = appState.routines[k];
-        if (r && r.steps.length > 0 && r.steps.every(s => s.done)) {
+        if (r && routinePasses(r)) {
           completedMustDoName = r.name;
+          completedMustDoProgress = routineProgress(r);
         }
       });
 
@@ -1880,17 +1946,34 @@
       const timePeriodLabel = isBeforeNoon ? '☀️ 12:00 前早安時段' : '🌙 12:00 後午晚時段';
       const cond1Met = Boolean(completedMustDoName);
       const cond2Met = fixedDoneCount >= requiredFixedCount;
+      const slotKey = isBeforeNoon ? 'AM' : 'PM';
 
       return {
         cond1Met,
         completedMustDoName,
+        completedMustDoProgress,
         cond2Met,
         fixedDoneCount,
         requiredFixedCount,
         isBeforeNoon,
         timePeriodLabel,
-        bothMet: cond1Met && cond2Met
+        bothMet: cond1Met && cond2Met,
+        slotKey,
+        slotClaimed: isSlotClaimed(slotKey)
       };
+    }
+
+    // 舊版呼叫了這個函式但從來沒有定義（完成步驟會丟 ReferenceError）；2026-12-06 補上：雙重條件達成時，每個時段只提醒一次
+    function checkAndTriggerGrandRewardIfReady(stepTitle) {
+      try {
+        const status = getGrandRewardStatus();
+        if (!status.bothMet || status.slotClaimed) return;
+        const toastKey = status.slotKey === 'AM' ? 'rewardToastShownAM' : 'rewardToastShownPM';
+        if (appState[toastKey]) return;
+        appState[toastKey] = true;
+        saveState();
+        showToast(`太棒了！${status.timePeriodLabel}的雙重條件都達成囉，快去播放獎勵動畫吧！`, '🎉');
+      } catch (e) {}
     }
 
     function markFixedCountdownTaskDone(fixedId, taskLabel, savedInfoText = '提前完成') {
@@ -3759,8 +3842,9 @@
         return;
       }
 
-      if (!appState.grandRewardClaimedToday && !isReplay) {
-        appState.grandRewardClaimedToday = true;
+      // 2026-12-06 revamp：獎勵按早晚時段分開領取，每個時段第一次播放才 +10 星（重播不再加）
+      if (!status.slotClaimed) {
+        setSlotClaimed(status.slotKey, true);
         appState.stars += 10;
         saveState();
         renderHeaderAndStats();
@@ -3820,11 +3904,12 @@
       if (status.cond1Met) {
         cond1Pill.className = 'flex-1 sm:flex-initial px-3.5 py-2 rounded-2xl border-2 border-emerald-400 bg-emerald-50 text-xs font-extrabold text-emerald-800 flex items-center gap-2';
         document.getElementById('condDailyIcon').textContent = '✅';
-        document.getElementById('condDailyStatusText').textContent = `已完成：${status.completedMustDoName}`;
+        const _cp = status.completedMustDoProgress || { done: 0, applicable: 0 };
+        document.getElementById('condDailyStatusText').textContent = `已達成：${status.completedMustDoName}（完成 ${_cp.done} / ${_cp.applicable} 步）`;
       } else {
         cond1Pill.className = 'flex-1 sm:flex-initial px-3.5 py-2 rounded-2xl border-2 border-slate-200 bg-white text-xs font-extrabold text-slate-700 flex items-center gap-2';
         document.getElementById('condDailyIcon').textContent = '⬜';
-        document.getElementById('condDailyStatusText').textContent = '待完成寫功課/收書包/早晨任一清單';
+        document.getElementById('condDailyStatusText').textContent = '任一清單完成 2 步以上（或今天有的都完成）即可';
       }
 
       const condTitleEl = document.getElementById('condCountdownTitleText');
@@ -3842,13 +3927,19 @@
         document.getElementById('condCountdownStatusText').textContent = `目前成功：${status.fixedDoneCount} / ${status.requiredFixedCount} 個 (還差 ${Math.max(0, status.requiredFixedCount - status.fixedDoneCount)} 個)`;
       }
 
-      if (status.bothMet) {
+      const slotLabel = status.isBeforeNoon ? '早上' : '晚上';
+      if (status.slotClaimed) {
+        unlockBadge.textContent = `🎉 ${slotLabel}獎勵已領取（${status.timePeriodLabel}），可以再播放一次！`;
+        unlockBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-500 text-white shadow-sm';
+        playBtn.className = 'px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 via-pink-500 to-purple-600 text-white font-black text-xs shadow-md hover:opacity-95 transition flex items-center gap-1.5 shrink-0';
+        playLabel.textContent = '再播放獎勵動畫！';
+      } else if (status.bothMet) {
         unlockBadge.textContent = `🎉 雙重條件已達成（${status.timePeriodLabel}）！可播放超級獎勵動畫`;
         unlockBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-500 text-white shadow-sm';
         playBtn.className = 'px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 via-pink-500 to-purple-600 text-white font-black text-xs shadow-md hover:opacity-95 transition flex items-center gap-1.5 shrink-0 animate-bounce';
         playLabel.textContent = '播放超級獎勵動畫！';
       } else {
-        unlockBadge.textContent = `🔒 尚未解鎖（${status.timePeriodLabel}：需完成 1 件必做清單 + ${status.requiredFixedCount} 件倒數任務）`;
+        unlockBadge.textContent = `🔒 尚未解鎖（${status.timePeriodLabel}：任一清單完成 2 步以上 + ${status.requiredFixedCount} 件倒數任務）`;
         unlockBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-200 text-slate-700';
         playBtn.className = 'px-4 py-2.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-600 font-black text-xs transition flex items-center gap-1.5 shrink-0';
         playLabel.textContent = '未解鎖獎勵動畫';
@@ -3912,7 +4003,8 @@
       const selectorGrid = document.getElementById('routineSelectorGrid');
       selectorGrid.innerHTML = '';
       Object.values(appState.routines).forEach(routine => {
-        const doneCount = routine.steps.filter(s => s.done).length;
+        const _rProg = routineProgress(routine);
+        const doneCount = _rProg.done;
         const isSelected = routine.id === appState.currentRoutineId;
         const card = document.createElement('button');
         card.type = 'button';
@@ -3925,7 +4017,7 @@
             <div class="text-xs text-slate-500 mt-0.5">${routine.subtitle}</div>
           </div>
           <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${isSelected ? 'bg-purple-600 text-white' : 'bg-slate-100 text-slate-600'}">
-            ${doneCount}/${routine.steps.length}
+            ${doneCount}/${_rProg.applicable}
           </span>
         `;
         card.addEventListener('click', () => {
@@ -3939,10 +4031,11 @@
         selectorGrid.appendChild(card);
       });
 
-      // Update Progress Bar
+      // Update Progress Bar（2026-12-06 revamp：分母只算「今天有的」，標了今天沒有的不算）
       const completedSteps = steps.filter(s => s.done).length;
-      const pct = steps.length > 0 ? Math.round((completedSteps / steps.length) * 100) : 0;
-      document.getElementById('routineProgressLabel').textContent = `進度：${completedSteps} / ${steps.length} 步 (${pct}%)`;
+      const applicableSteps = steps.filter(isStepApplicable);
+      const pct = applicableSteps.length > 0 ? Math.round((completedSteps / applicableSteps.length) * 100) : 0;
+      document.getElementById('routineProgressLabel').textContent = `進度：${completedSteps} / ${applicableSteps.length} 步 (${pct}%)`;
       document.getElementById('routineProgressBar').style.width = `${pct}%`;
 
       // Toggle View Mode Buttons
@@ -3965,7 +4058,7 @@
 
       // Render Spotlight Box
       const spotBox = document.getElementById('spotlightStepBox');
-      const allDone = steps.length > 0 && completedSteps === steps.length;
+      const allDone = applicableSteps.length > 0 && applicableSteps.every(s => s.done);
 
       if (allDone) {
         const grStatus = getGrandRewardStatus();
@@ -3973,7 +4066,7 @@
           spotBox.innerHTML = `
             <div class="text-6xl animate-bounce">🎉🐰🏆</div>
             <h3 class="text-2xl font-black text-purple-700">雙重達標大滿貫！${appState.childName}完成了必做清單與 ${grStatus.fixedDoneCount} 個倒數任務！</h3>
-            <p class="text-sm text-slate-600">妳完成了每天的必做事情，而且成功挑戰了至少 2 個固定倒數計時任務！快點開專屬獎勵動畫吧！</p>
+            <p class="text-sm text-slate-600">妳完成了每天的必做事情，而且成功挑戰了至少 ${grStatus.requiredFixedCount} 個固定倒數計時任務！快點開專屬獎勵動畫吧！</p>
             <div class="pt-2 flex flex-wrap justify-center gap-3">
               <button type="button" id="btnSpotWatchGrandAnim" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-pink-500 to-purple-600 text-white font-black text-sm shadow-lg animate-pulse">
                 🎬 播放超級大獎獎勵動畫！
@@ -4014,7 +4107,12 @@
           }
         }
       } else {
-        const currentStep = steps[appState.activeStepIndex] || steps[0];
+        let currentStep = steps[appState.activeStepIndex] || steps[0];
+        // 2026-12-06 revamp：若目前這步被標了「今天沒有」，自動跳到下一個今天有的步驟
+        if (currentStep && currentStep.notToday === true) {
+          const _nextApplicable = steps.findIndex(s => isStepApplicable(s) && !s.done);
+          if (_nextApplicable !== -1) { appState.activeStepIndex = _nextApplicable; currentStep = steps[_nextApplicable]; }
+        }
         spotBox.innerHTML = `
           <div class="text-xs font-extrabold text-slate-400 uppercase tracking-wider">
             第 ${appState.activeStepIndex + 1} 小步（共 ${steps.length} 步）
@@ -4045,6 +4143,7 @@
 
           <div class="pt-2 flex items-center justify-between text-xs text-slate-400 max-w-xs mx-auto">
             <button type="button" id="btnSpotPrev" class="hover:text-slate-700 font-bold">⬅️ 上一步</button>
+            <button type="button" id="btnSpotNotToday" class="hover:text-amber-600 font-bold">📅 今天沒有這一步</button>
             <button type="button" id="btnSpotNext" class="hover:text-slate-700 font-bold">先跳過看下一步 ➡️</button>
           </div>
         `;
@@ -4061,6 +4160,8 @@
           if (currentRoutine.id === 'daily_countdown') {
             appState.activeFixedTaskId = currentStep.id;
           }
+          // 2026-12-06 revamp：只有生活倒數任務才啟用分段語音，其他專注計時不啟用
+          timerSegmentTaskId = (currentRoutine.id === 'daily_countdown') ? currentStep.id : null;
           loadTimerForStep(currentStep.title, currentStep.minutes);
           switchTab('timer');
           toggleTimerStartPause();
@@ -4075,6 +4176,10 @@
           appState.activeStepIndex = (appState.activeStepIndex + 1) % steps.length;
           renderRoutinesAndSteps();
         });
+
+        document.getElementById('btnSpotNotToday').addEventListener('click', () => {
+          markStepNotToday(appState.activeStepIndex);
+        });
       }
 
       // Render Full Checklist View
@@ -4084,11 +4189,13 @@
         const row = document.createElement('div');
         const isCurrent = idx === appState.activeStepIndex && !step.done;
         row.className = `p-3.5 rounded-2xl border flex items-center justify-between gap-3 transition ${
-          step.done
-            ? 'bg-emerald-50/60 border-emerald-200 text-slate-400 line-through'
-            : isCurrent
-              ? 'bg-purple-50 border-2 border-purple-400 shadow-sm'
-              : 'bg-white border-slate-200'
+          step.notToday === true
+            ? 'bg-slate-50 border-slate-200 text-slate-400'
+            : step.done
+              ? 'bg-emerald-50/60 border-emerald-200 text-slate-400 line-through'
+              : isCurrent
+                ? 'bg-purple-50 border-2 border-purple-400 shadow-sm'
+                : 'bg-white border-slate-200'
         }`;
         row.innerHTML = `
           <div class="flex items-center gap-3">
@@ -4100,9 +4207,14 @@
               <div class="text-xs text-slate-500">⏱️ ${step.minutes} 分鐘</div>
             </div>
           </div>
-          <button type="button" class="focus-this-btn px-3 py-1 rounded-xl text-xs font-bold bg-pink-50 hover:bg-pink-100 text-pink-700 shrink-0">
-            🔦 聚焦此步
-          </button>
+          <div class="flex flex-col gap-1 shrink-0">
+            <button type="button" class="focus-this-btn px-3 py-1 rounded-xl text-xs font-bold bg-pink-50 hover:bg-pink-100 text-pink-700">
+              🔦 聚焦此步
+            </button>
+            <button type="button" class="nottoday-btn px-3 py-1 rounded-xl text-xs font-bold ${step.notToday === true ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 hover:bg-amber-50 text-slate-600'}">
+              ${step.notToday === true ? '↩️ 今天有' : '📅 今天沒有'}
+            </button>
+          </div>
         `;
         row.querySelector('.toggle-step-btn').addEventListener('click', () => {
           if (!step.done) {
@@ -4119,14 +4231,46 @@
           saveState();
           renderRoutinesAndSteps();
         });
+        row.querySelector('.nottoday-btn').addEventListener('click', () => {
+          toggleStepNotToday(idx);
+        });
         listItems.appendChild(row);
       });
+    }
+
+    // 2026-12-06 revamp：「今天沒有」— 這一步今天不算，不計入分母、不擋通過；再按一次可改回來
+    function markStepNotToday(idx) {
+      const currentRoutine = appState.routines[appState.currentRoutineId];
+      const step = currentRoutine.steps[idx];
+      if (!step) return;
+      step.notToday = true;
+      step.done = false;
+      const nextIdx = currentRoutine.steps.findIndex(s => isStepApplicable(s) && !s.done);
+      if (nextIdx !== -1) appState.activeStepIndex = nextIdx;
+      saveState();
+      renderHeaderAndStats();
+      renderRoutinesAndSteps();
+      showToast(`「${step.title}」今天先跳過，不會影響通過喔！`, '📅');
+    }
+    function toggleStepNotToday(idx) {
+      const currentRoutine = appState.routines[appState.currentRoutineId];
+      const step = currentRoutine.steps[idx];
+      if (!step) return;
+      if (step.notToday === true) {
+        step.notToday = false;
+        saveState();
+        renderHeaderAndStats();
+        renderRoutinesAndSteps();
+      } else {
+        markStepNotToday(idx);
+      }
     }
 
     function completeStepByIndex(idx) {
       const currentRoutine = appState.routines[appState.currentRoutineId];
       const step = currentRoutine.steps[idx];
       if (!step) return;
+      step.notToday = false;
       if (!step.done) {
         step.done = true;
         appState.todayDone += 1;
@@ -4139,7 +4283,7 @@
         appState.completedFixedTaskIds.push(step.id);
       }
       // Advance to next undone step
-      const nextIdx = currentRoutine.steps.findIndex(s => !s.done);
+      const nextIdx = currentRoutine.steps.findIndex(s => isStepApplicable(s) && !s.done);
       if (nextIdx !== -1) {
         appState.activeStepIndex = nextIdx;
       }
@@ -4159,6 +4303,41 @@
     let timerIntervalId = null;
     let timerRunning = false;
     const CIRCLE_CIRCUMFERENCE = 578; // 2 * pi * 92
+
+    // 2026-12-06 revamp：六個生活任務的分段語音提醒（已過時間觸發，每段只講一件事）
+    // 名字一律用 appState.childName（家長頁面設定），這裡不寫死任何名字。
+    const FIXED_TASK_SEGMENTS = {
+      'dc-5': [ { at: 0, text: '開始囉，先把睡衣脫下來摺好，拿出今天要穿的衣服' }, { at: 180, text: '穿上衣囉，慢慢來，扣子拉鍊檢查一下' }, { at: 480, text: '換褲子或裙子，穿好站起來看看' }, { at: 720, text: '最後檢查一下，衣服有沒有穿反' } ],
+      'dc-6': [ { at: 0, text: '先上廁所，記得洗手' }, { at: 120, text: '開始梳頭髮，慢慢梳順' }, { at: 210, text: '綁馬尾、夾好髮夾，照鏡子看一下' } ],
+      'dc-1': [ { at: 0, text: '擠牙膏，開始刷上面的牙齒' }, { at: 150, text: '換刷下面和裡面的牙齒' }, { at: 300, text: '漱口，把泡泡吐乾淨' }, { at: 390, text: '用牙線，清一清牙縫' }, { at: 510, text: '叫大人檢查，收好牙刷' } ],
+      'dc-2': [ { at: 0, text: '脫衣服，開始洗頭' }, { at: 300, text: '把頭上的泡泡沖乾淨，開始洗身體' }, { at: 600, text: '全身沖乾淨，就可以關水了' }, { at: 780, text: '擦乾身體，穿好衣服' } ],
+      'dc-3': [ { at: 0, text: '先用毛巾把頭髮壓乾' }, { at: 240, text: '開始吹頭皮和上面的頭髮' }, { at: 600, text: '換吹下面和髮尾' }, { at: 960, text: '梳順，摸摸看還有沒有濕濕的地方' }, { at: 1110, text: '收好吹風機和梳子' } ],
+      'dc-4': [ { at: 0, text: '先把衣服分成上衣和褲子' }, { at: 180, text: '摺上衣，放進抽屜' }, { at: 360, text: '摺褲子，放進抽屜' }, { at: 510, text: '檢查抽屜關好，衣服有沒有掉出來' } ]
+    };
+    let announcedSegmentKeys = new Set();
+    let timerSegmentTaskId = null;
+    let lastSegmentElapsedSec = -1;
+    function handleFixedTaskSegments() {
+      if (!timerSegmentTaskId) return;
+      const segments = FIXED_TASK_SEGMENTS[timerSegmentTaskId];
+      if (!segments) return;
+      const elapsed = Math.max(0, initialTimerTotalSeconds - timerRemainingSeconds);
+      segments.forEach(seg => {
+        const key = timerSegmentTaskId + ':' + seg.at;
+        if (elapsed >= seg.at && !announcedSegmentKeys.has(key)) {
+          announcedSegmentKeys.add(key);
+          lastSegmentElapsedSec = elapsed;
+          const name = appState.childName || '鍾靈';
+          speakText(`${name}，${seg.text}`, true, { skipPrefix: true, skipChime: true });
+        }
+      });
+    }
+    // 里程碑提醒用的發聲：若 30 秒內剛講過分段提醒，就只響音效、不再講一次，避免連講兩次
+    function speakMilestone(text, options) {
+      const elapsed = Math.max(0, initialTimerTotalSeconds - timerRemainingSeconds);
+      if (lastSegmentElapsedSec >= 0 && Math.abs(elapsed - lastSegmentElapsedSec) < 30) return;
+      speakText(text, true, options);
+    }
 
     function updateTimerUI() {
       const mins = Math.floor(timerRemainingSeconds / 60);
@@ -4204,6 +4383,8 @@
       timerRemainingSeconds = minutes * 60;
       initialTimerTotalSeconds = timerTotalSeconds;
       announcedTimerMilestones = new Set();
+      announcedSegmentKeys = new Set();
+      lastSegmentElapsedSec = -1;
       if (labelText) {
         document.getElementById('timerCurrentTaskTag').textContent = labelText;
       }
@@ -4265,15 +4446,19 @@
         if (isFreshStart) {
           initialTimerTotalSeconds = timerTotalSeconds;
           announcedTimerMilestones = new Set();
+          announcedSegmentKeys = new Set();
+          lastSegmentElapsedSec = -1;
         }
         timerRunning = true;
         document.getElementById('timerStatusCaption').textContent = '星朵兔正在陪妳一起專心喔！加油！';
         playChime('click');
         updateTimerUI();
+        handleFixedTaskSegments(); // 0:00 的第一段提醒立刻講
         timerIntervalId = setInterval(() => {
           if (timerRemainingSeconds > 0) {
             timerRemainingSeconds -= 1;
             updateTimerUI();
+            handleFixedTaskSegments();
             handleTimerCountdownMilestones(timerRemainingSeconds);
           } else {
             clearInterval(timerIntervalId);
@@ -4325,7 +4510,7 @@
         if (!announcedTimerMilestones.has(30)) {
           announcedTimerMilestones.add(30);
           playTimerCue('sprint30');
-          speakText('來不及了！只剩下三十秒，快衝刺！', true, {
+          speakMilestone('來不及了！只剩下三十秒，快衝刺！', {
             rate: 1.30,
             pitch: 1.15,
             skipPrefix: true,
@@ -4346,7 +4531,7 @@
         if (!announcedTimerMilestones.has(60)) {
           announcedTimerMilestones.add(60);
           playTimerCue('milestone');
-          speakText('快點快點！只剩下最後一分鐘了，趕快完成！', true, {
+          speakMilestone('快點快點！只剩下最後一分鐘了，趕快完成！', {
             rate: 1.22,
             skipPrefix: true,
             skipChime: true
@@ -4360,7 +4545,7 @@
         if (!announcedTimerMilestones.has(180)) {
           announcedTimerMilestones.add(180);
           playTimerCue('milestone');
-          speakText(`${childName}，只剩最後三分鐘囉！動作要加快一點喔！`, true, {
+          speakMilestone(`${childName}，只剩最後三分鐘囉！動作要加快一點喔！`, {
             rate: 1.15,
             skipPrefix: true,
             skipChime: true
@@ -4380,9 +4565,9 @@
           const mins = remainingSeconds / 60;
           playTimerCue('milestone');
           if (mins === 5) {
-            speakText(`${childName}，剩下最後 5 分鐘囉，快完成啦！`);
+            speakMilestone(`${childName}，剩下最後 5 分鐘囉，快完成啦！`);
           } else {
-            speakText(`${childName}，還剩下 ${mins} 分鐘喔，繼續加油！`);
+            speakMilestone(`${childName}，還剩下 ${mins} 分鐘喔，繼續加油！`);
           }
         }
       }
@@ -4651,11 +4836,13 @@
       // Reset routine
       document.getElementById('btnResetRoutine').addEventListener('click', () => {
         const r = appState.routines[appState.currentRoutineId];
-        r.steps.forEach(s => { s.done = false; });
+        r.steps.forEach(s => { s.done = false; s.notToday = false; });
         if (appState.currentRoutineId === 'daily_countdown') {
           appState.completedFixedTaskIds = [];
         }
-        appState.grandRewardClaimedToday = false;
+        // 2026-12-06 revamp：手動重開清單只清掉「目前這個時段」的獎勵領取狀態，另一個時段的不動
+        setSlotClaimed(getRewardSlotKey(), false);
+        appState[getRewardSlotKey() === 'AM' ? 'rewardToastShownAM' : 'rewardToastShownPM'] = false;
         appState.activeStepIndex = 0;
         saveState();
         renderHeaderAndStats();
@@ -4678,7 +4865,8 @@
           hint: '專心完成這個自訂小步驟就可以領取星星！',
           minutes: mins,
           emoji: '🌟',
-          done: false
+          done: false,
+          notToday: false
         });
         input.value = '';
         saveState();
@@ -4692,9 +4880,9 @@
         const rawTitle = input.value.trim() || '複習自然科單元';
         const r = appState.routines[appState.currentRoutineId];
         r.steps.push(
-          { id: 'm1-' + Date.now(), title: `【第1小步】拿出「${rawTitle}」需要的課本與文具`, hint: '只要先翻開到對的頁數就算成功一半囉！', minutes: 3, emoji: '📖', done: false },
-          { id: 'm2-' + Date.now(), title: `【第2小步】專心進行「${rawTitle}」前半段`, hint: '跟著計時器做 10 分鐘就好，不用急！', minutes: 10, emoji: '✏️', done: false },
-          { id: 'm3-' + Date.now(), title: `【第3小步】完成「${rawTitle}」最後收尾並打勾`, hint: '最後衝刺！做完就能領星星休息囉！', minutes: 10, emoji: '🏁', done: false }
+          { id: 'm1-' + Date.now(), title: `【第1小步】拿出「${rawTitle}」需要的課本與文具`, hint: '只要先翻開到對的頁數就算成功一半囉！', minutes: 3, emoji: '📖', done: false, notToday: false },
+          { id: 'm2-' + Date.now(), title: `【第2小步】專心進行「${rawTitle}」前半段`, hint: '跟著計時器做 10 分鐘就好，不用急！', minutes: 10, emoji: '✏️', done: false, notToday: false },
+          { id: 'm3-' + Date.now(), title: `【第3小步】完成「${rawTitle}」最後收尾並打勾`, hint: '最後衝刺！做完就能領星星休息囉！', minutes: 10, emoji: '🏁', done: false, notToday: false }
         );
         input.value = '';
         saveState();
@@ -4724,6 +4912,7 @@
           const mins = parseInt(btn.dataset.minutes, 10) || 10;
           const emoji = btn.dataset.emoji || '⏰';
           appState.activeFixedTaskId = fixedId;
+          timerSegmentTaskId = fixedId;
           setTimerMinutes(mins, `${emoji} 限時倒數任務：${taskName} (上限 ${mins} 分鐘)`);
           toggleTimerStartPause();
           document.getElementById('timerEmojiState').textContent = `${emoji}🐰`;
@@ -4749,6 +4938,7 @@
           timerIntervalId = null;
         }
         timerRunning = false;
+        timerSegmentTaskId = null; // 2026-12-06 revamp：任務結束，分段提醒跟著停
 
         const savedMins = Math.floor(timerRemainingSeconds / 60);
         const savedSecs = timerRemainingSeconds % 60;
@@ -4821,6 +5011,7 @@
             mins,
             isBreak ? '🧃 正在充電休息：喝口水、動動身體' : `🎯 正在專注：${mins} 分鐘專注挑戰`
           );
+          timerSegmentTaskId = null; // 一般專注計時不播生活任務的分段提醒
           playChime('click');
         });
       });
@@ -4840,6 +5031,7 @@
         if (customBadge) customBadge.textContent = `${clamped} 分鐘`;
         if (applyImmediately) {
           setTimerMinutes(clamped, `🎛️ 自訂專注挑戰：${clamped} 分鐘`);
+          timerSegmentTaskId = null; // 自訂計時不播生活任務的分段提醒
           playChime('click');
           showToast(`已設定自訂專注時間：${clamped} 分鐘！`, '⏱️');
         }
